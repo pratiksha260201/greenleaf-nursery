@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — GreenLeaf Nursery &amp; Landscapes</title>
+  <meta name="description" content="Visit GreenLeaf Nursery, call for plant availability and bulk pricing, or send your selected plant inquiry list directly to our garden team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <!-- Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>🌿 Visit Our Nursery or Order via Phone &amp; Inquiry Form</span>
+      <span>Open Mon–Sun · 8:00 AM – 7:00 PM</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">🌱</span>
+        <span class="brand-text">
+          <span class="brand-name">GREENLEAF</span>
+          <span class="brand-sub">Plant Nursery &amp; Landscapes</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Plants &amp; Prices</a>
+        <a href="index.html#categories-section" class="nav-link">Categories</a>
+        <a href="index.html#landscaping-section" class="nav-link">Landscaping</a>
+        <a href="contact.html" class="nav-link active">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="currency-btn" id="currency-toggle-btn" title="Switch currency display">
+          <span id="currency-label">₹ INR</span>
+        </button>
+
+        <button type="button" class="basket-btn" id="open-basket-btn" aria-label="Open Plant Inquiry Basket">
+          <span>Inquiry List</span>
+          <span class="basket-count" id="basket-count">0</span>
+        </button>
+
+        <a href="index.html#catalog-section" class="btn-header-cta">Browse Plants</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Contact Page Hero -->
+    <section class="contact-hero">
+      <div class="container contact-hero-inner">
+        <p class="eyebrow">We Would Love to Help Your Garden Grow</p>
+        <h1>Contact GreenLeaf Nursery</h1>
+        <p>
+          Ask about plant stock, bulk sapling discounts, home delivery, or landscaping visits. Any plants you added to your Inquiry List will automatically appear in the form below.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Cards & Form Grid -->
+    <section class="contact-main">
+      <div class="container contact-grid">
+        <!-- Left Column: Direct Details -->
+        <div class="contact-info-col">
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <div>
+              <h3>Nursery Address</h3>
+              <p>Plot 14, Botanical Garden Road,<br />Green Valley Sector 4</p>
+              <small>Free customer parking inside the nursery gate</small>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📞</span>
+            <div>
+              <h3>Phone &amp; WhatsApp Orders</h3>
+              <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+              <small>Call or message for same-day local plant delivery</small>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">✉️</span>
+            <div>
+              <h3>Email Inquiries</h3>
+              <p><a href="mailto:hello@greenleafnursery.example">hello@greenleafnursery.example</a></p>
+              <small>Ideal for apartment landscaping &amp; corporate gifting</small>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🕒</span>
+            <div>
+              <h3>Opening Hours</h3>
+              <p>Monday – Sunday: 8:00 AM – 7:00 PM</p>
+              <small>Early morning visits recommended for fresh flowering stock</small>
+            </div>
+          </div>
+
+          <div class="nursery-photo-card">
+            <img src="assets/images/nursery-hero.jpg" alt="Inside GreenLeaf Nursery greenhouse" />
+            <div class="nursery-photo-caption">
+              <strong>Walk Through 6 Acres of Healthy Plants</strong>
+              <span>Ask our horticulturists for soil, fertilizer, and pot-matching advice on site.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Inquiry Form -->
+        <div class="contact-form-col">
+          <div class="form-card">
+            <h2>Send an Inquiry or Plant Order</h2>
+            <p class="form-lead">Fill out your details and our nursery desk will reply with availability and delivery options.</p>
+
+            <!-- Selected Plants Summary Box (populated if customer added plants) -->
+            <div id="contact-selected-box" class="selected-plants-box hidden">
+              <div class="selected-box-head">
+                <strong>Your Selected Plants (<span id="contact-selected-count">0</span>)</strong>
+                <a href="index.html#catalog-section">Edit Selection</a>
+              </div>
+              <ul id="contact-selected-list" class="selected-plants-list"></ul>
+              <div class="selected-box-total">
+                <span>Estimated Subtotal:</span>
+                <strong id="contact-selected-total">₹0</strong>
+              </div>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Full Name *</span>
+                  <input type="text" id="cust-name" name="name" required placeholder="e.g. Aarav Sharma" />
+                </label>
+
+                <label class="form-field">
+                  <span>Phone / WhatsApp Number *</span>
+                  <input type="tel" id="cust-phone" name="phone" required placeholder="e.g. +91 98765 43210" />
+                </label>
+              </div>
+
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Email Address</span>
+                  <input type="email" id="cust-email" name="email" placeholder="you@example.com" />
+                </label>
+
+                <label class="form-field">
+                  <span>Inquiry Category</span>
+                  <select id="cust-topic" name="topic">
+                    <option value="Plant Purchase & Delivery">Plant Purchase &amp; Delivery</option>
+                    <option value="Bulk / Wholesale Saplings">Bulk / Wholesale Saplings</option>
+                    <option value="Home or Terrace Landscaping">Home or Terrace Landscaping</option>
+                    <option value="Corporate / Event Plant Gifting">Corporate / Event Plant Gifting</option>
+                    <option value="Plant Care & Soil Advice">Plant Care &amp; Soil Advice</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="form-field">
+                <span>Preferred Plant Categories (Optional)</span>
+                <div class="checkbox-chips">
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Indoor Foliage" /> Indoor Foliage</label>
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Flowering Plants" /> Flowering Plants</label>
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Succulents & Cacti" /> Succulents &amp; Cacti</label>
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Fruit Saplings" /> Fruit Saplings</label>
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Palms & Hedges" /> Palms &amp; Hedges</label>
+                  <label class="chip-check"><input type="checkbox" name="cat" value="Herbs & Medicinal" /> Herbs &amp; Medicinal</label>
+                </div>
+              </label>
+
+              <label class="form-field">
+                <span>Message / Delivery Address *</span>
+                <textarea id="cust-message" name="message" rows="4" required placeholder="Tell us which plants, quantities, or garden setup help you need..."></textarea>
+              </label>
+
+              <div id="form-error" class="form-error hidden" role="alert"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Submit Nursery Inquiry →</button>
+              </div>
+            </form>
+
+            <!-- Confirmation Receipt -->
+            <div id="form-success" class="form-success hidden" role="status">
+              <div class="success-icon">✓</div>
+              <h3>Thank You! Your Nursery Inquiry is Ready</h3>
+              <p id="success-summary"></p>
+              <div class="success-actions">
+                <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener" class="btn-primary">Send via WhatsApp</a>
+                <button type="button" id="new-inquiry-btn" class="btn-secondary">Send Another Inquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inquiry Basket Drawer -->
+  <aside id="basket-drawer" class="drawer hidden" aria-label="Plant Inquiry Basket">
+    <div class="drawer-backdrop" id="basket-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Selected Plants</p>
+          <h3>Your Inquiry List</h3>
+        </div>
+        <button type="button" class="icon-close" id="close-basket-btn" aria-label="Close Inquiry List">✕</button>
+      </div>
+
+      <div id="basket-items" class="basket-items"></div>
+
+      <div class="drawer-footer">
+        <div class="basket-total-row">
+          <span>Estimated Total</span>
+          <strong id="basket-total">₹0</strong>
+        </div>
+        <p class="basket-note">Your list is automatically included in the Contact Us form.</p>
+        <button type="button" class="btn-primary btn-full" id="close-drawer-use-form">Use List in Form Above</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="brand-name">GREENLEAF NURSERY</span>
+        <p class="footer-desc">Healthy, well-rooted plants, fruit saplings, and garden essentials grown with care.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Plants &amp; Prices</a></li>
+          <li><a href="index.html#categories-section">Plant Categories</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Nursery</h4>
+        <p class="footer-meta">Plot 14, Botanical Garden Road, Green Valley Sector 4</p>
+        <p class="footer-meta">Open Daily: 8:00 AM – 7:00 PM</p>
+        <p class="footer-meta">Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© GreenLeaf Nursery &amp; Landscapes</span>
+      <span>All plant images created exclusively for this nursery showcase.</span>
+    </div>
+  </footer>
+
+  <script src="plants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

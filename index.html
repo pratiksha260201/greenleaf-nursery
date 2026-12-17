@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenLeaf Nursery — Plants, Prices &amp; Garden Categories</title>
+  <meta name="description" content="Explore healthy indoor plants, flowering shrubs, succulents, fruit saplings, palms, and medicinal herbs with clear prices and category-wise browsing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>🌿 Fresh Nursery Stock Daily · Wholesale &amp; Retail Plants Available</span>
+      <span>Open Mon–Sun · 8:00 AM – 7:00 PM</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">🌱</span>
+        <span class="brand-text">
+          <span class="brand-name">GREENLEAF</span>
+          <span class="brand-sub">Plant Nursery &amp; Landscapes</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Plants &amp; Prices</a>
+        <a href="#categories-section" class="nav-link">Categories</a>
+        <a href="#landscaping-section" class="nav-link">Landscaping</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="currency-btn" id="currency-toggle-btn" title="Switch currency display">
+          <span id="currency-label">₹ INR</span>
+        </button>
+
+        <button type="button" class="basket-btn" id="open-basket-btn" aria-label="Open Plant Inquiry Basket">
+          <span>Inquiry List</span>
+          <span class="basket-count" id="basket-count">0</span>
+        </button>
+
+        <a href="contact.html" class="btn-header-cta">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="assets/images/nursery-hero.jpg"
+          alt="Sunlit GreenLeaf plant nursery greenhouse filled with indoor greenery, terracotta pots, and flowering plants"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-pill">24+ Plant Varieties · 6 Categories · Direct Nursery Prices</span>
+        <h1 class="hero-title">Healthy Plants Grown for Every Corner &amp; Courtyard</h1>
+        <p class="hero-subtitle">
+          Browse our nursery stock category by category—from low-light indoor foliage and fragrant flowers to grafted fruit saplings and landscape palms—with transparent pot-size pricing.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog-section" class="btn-primary">Browse All Plants &amp; Prices →</a>
+          <a href="contact.html" class="btn-outline-light">Visit or Contact Nursery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Nursery Highlights Strip -->
+    <section class="highlights-strip">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <strong>Field-Acclimatized Stock</strong>
+          <span>Hardened outdoors for high survival rates</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Transparent Variant Pricing</strong>
+          <span>Choose grow bag or terracotta pot sizes</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Bulk &amp; Garden Setup</strong>
+          <span>Custom quotes for lawns, terraces &amp; farms</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Expert Care Guidance</strong>
+          <span>Free sunlight &amp; watering tips on every plant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category Section -->
+    <section class="categories-section" id="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Explore by Terrain &amp; Purpose</p>
+            <h2 class="section-title">Shop Plants by Category</h2>
+          </div>
+          <p class="section-desc">Select a category below to jump straight to those plant varieties and prices.</p>
+        </div>
+
+        <div id="category-cards-grid" class="category-cards-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Category-Wise Plant Catalog & Prices -->
+    <section class="catalog-section" id="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <p class="eyebrow">Nursery Price List</p>
+            <h2 class="section-title">All Plant Varieties &amp; Prices</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <label class="search-box" aria-label="Search plants">
+              <span aria-hidden="true">🔍</span>
+              <input type="search" id="plant-search" placeholder="Search rose, monstera, mango, tulsi..." />
+            </label>
+
+            <select id="sort-select" class="select-control" aria-label="Sort plants">
+              <option value="category">Group by Category</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" id="category-filter-pills" role="tablist" aria-label="Filter plants by category">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <!-- Plant Grid / Category-Wise Sections -->
+        <div id="catalog-container">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Landscaping & Bulk Orders Banner -->
+    <section class="landscaping-section" id="landscaping-section">
+      <div class="container landscaping-card">
+        <div class="landscaping-copy">
+          <p class="eyebrow">Garden Design &amp; Bulk Supply</p>
+          <h2>Planning a Home Lawn, Terrace Garden, or Orchard?</h2>
+          <p>
+            Beyond individual potted plants, our nursery supplies bulk hedge plants, avenue palms, lawn grass, organic vermicompost, and end-to-end garden landscaping. Add your favorite plants to the Inquiry List or message our team directly.
+          </p>
+          <div class="landscaping-actions">
+            <a href="contact.html" class="btn-primary">Request Nursery Quote →</a>
+          </div>
+        </div>
+        <div class="landscaping-images">
+          <img src="assets/images/outdoor-shrubs.jpg" alt="Outdoor palms and hedge shrubs lined at the nursery" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Plant Care & Quick View Modal -->
+  <div id="plant-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-plant-name">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close plant details">✕</button>
+      <div id="modal-content" class="modal-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Basket Drawer -->
+  <aside id="basket-drawer" class="drawer hidden" aria-label="Plant Inquiry Basket">
+    <div class="drawer-backdrop" id="basket-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Selected Plants</p>
+          <h3>Your Inquiry List</h3>
+        </div>
+        <button type="button" class="icon-close" id="close-basket-btn" aria-label="Close Inquiry List">✕</button>
+      </div>
+
+      <div id="basket-items" class="basket-items">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="basket-total-row">
+          <span>Estimated Total</span>
+          <strong id="basket-total">₹0</strong>
+        </div>
+        <p class="basket-note">Final pot availability &amp; bulk discounts confirmed by our nursery team.</p>
+        <a href="contact.html" class="btn-primary btn-full" id="proceed-contact-btn">
+          Send List on Contact Us Page →
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="brand-name">GREENLEAF NURSERY</span>
+        <p class="footer-desc">Healthy, well-rooted plants, fruit saplings, and garden essentials grown with care.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Plants &amp; Prices</a></li>
+          <li><a href="#categories-section">Plant Categories</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Nursery</h4>
+        <p class="footer-meta">Plot 14, Botanical Garden Road, Green Valley Sector 4</p>
+        <p class="footer-meta">Open Daily: 8:00 AM – 7:00 PM</p>
+        <p class="footer-meta">Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© GreenLeaf Nursery &amp; Landscapes</span>
+      <span>All plant images created exclusively for this nursery showcase.</span>
+    </div>
+  </footer>
+
+  <script src="plants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
